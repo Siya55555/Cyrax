@@ -1,0 +1,1255 @@
+/* Enterprise Professional Dashboard Redesign */
+
+.dashboard-screen {
+  min-height: 100vh;
+  background: var(--primary-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== TOP NAVIGATION ===== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--light-border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-subtitle {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary-text);
+  font-weight: 600;
+  margin-top: 2px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(0,0,0,0));
+  border: 1px solid rgba(37,99,235,0.12);
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--primary-text);
+}
+
+.logo-text {
+  color: var(--primary-blue);
+  font-weight: 800;
+}
+
+.logo-kill {
+  color: var(--primary-blue);
+  font-weight: 800;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--success-light);
+  border: 1px solid var(--success-green);
+  transition: all 0.2s ease;
+}
+
+.system-status.secure {
+  background: var(--success-light);
+  border-color: var(--success-green);
+}
+
+.system-status.under-attack {
+  background: var(--danger-light);
+  border-color: var(--danger-red);
+}
+
+.status-label {
+  font-size: 11px;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.status-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--success-green);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.system-status.under-attack .status-value {
+  color: var(--danger-red);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-green);
+  box-shadow: none;
+  animation: none;
+}
+
+.system-status.under-attack .status-dot {
+  background: var(--danger-red);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.admin-info {
+  color: var(--secondary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-name {
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--light-border);
+  border-radius: 6px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logout-btn:hover {
+  background: var(--danger-light);
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.dashboard-sidebar {
+  width: 260px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--light-border);
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-item:hover {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.nav-item.active {
+  background: var(--blue-light);
+  color: var(--primary-blue);
+  border-left: 3px solid var(--primary-blue);
+  padding-left: 13px;
+  font-weight: 600;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ===== MAIN DASHBOARD ===== */
+.dashboard-main {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+/* ===== SECURITY STATUS HERO (mission control) ===== */
+.status-hero {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.status-hero-card {
+  flex: 1;
+  background: linear-gradient(180deg, var(--card-bg), var(--card-bg));
+  border: 1px solid var(--light-border);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-hero-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary-text);
+}
+
+.status-hero-sub {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+.status-badges {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.status-pill {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--light-border);
+  background: var(--blue-light);
+  color: var(--primary-blue);
+}
+
+.status-pill.green { color: var(--success-green); background: var(--success-light); border-color: rgba(5,150,105,0.12); }
+.status-pill.red { color: var(--danger-red); background: var(--danger-light); border-color: rgba(220,38,38,0.08); }
+
+/* AI Pulse indicator */
+.ai-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+  animation: pulse 2s infinite;
+}
+
+/* Blockchain ledger stronger visual */
+.blockchain-ledger-card {
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ledger-entries {
+  background: linear-gradient(180deg, rgba(245,250,255,0.6), transparent);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.ledger-entry {
+  padding: 10px 6px;
+  border-bottom: 1px dashed var(--light-border);
+}
+
+.ledger-entry:last-child { border-bottom: none; }
+
+.ledger-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+/* World map: add subtle animated node dots */
+.map-container { background: linear-gradient(180deg, var(--primary-bg), transparent); }
+.threat-marker .threat-pulse { filter: drop-shadow(0 6px 12px rgba(220,38,38,0.08)); }
+
+/* CipherKill Emergency - make it look like a control panel */
+.cipherkill-emergency-card {
+  grid-column: 1 / -1;
+  border-radius: 10px;
+  padding: 18px;
+  background: linear-gradient(180deg, #fff, #fff);
+  border: 1px solid rgba(220,38,38,0.08);
+  box-shadow: 0 8px 24px rgba(220,38,38,0.04);
+}
+
+.cipherkill-emergency-card .card-header { border-bottom: none; padding-bottom: 8px; }
+
+.cipherkill-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cipherkill-hero .hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cipherkill-hero .hero-title { font-size: 16px; font-weight: 800; color: var(--danger-red); }
+
+.cipherkill-hero .hero-desc { color: var(--secondary-text); font-size: 13px; }
+
+.cipherkill-controls { display: flex; gap: 12px; align-items: center; }
+
+.cipherkill-emergency-btn { min-width: 260px; }
+
+.btn-warning-icon {
+  background: rgba(255,255,255,0.06);
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* small ring effect behind button for drama (subtle) */
+.btn-pulse-ring {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  left: 12px;
+  top: calc(50% - 21px);
+  z-index: 1;
+  box-shadow: 0 0 0 6px rgba(220,38,38,0.06);
+  pointer-events: none;
+}
+
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 100%;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.dashboard-card {
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.dashboard-card:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success-green);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== INFO ITEMS ===== */
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.status-active {
+  color: var(--success-green);
+  font-weight: 600;
+}
+
+.timer-value {
+  font-family: 'Monaco', 'Courier New', monospace;
+  color: var(--primary-blue);
+  font-size: 16px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* ===== THREAT MONITORING ===== */
+.threat-status {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.threat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  background: var(--success-light);
+  border: 2px solid var(--success-green);
+}
+
+.threat-icon.breach {
+  background: var(--danger-light);
+  border-color: var(--danger-red);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.threat-icon svg {
+  width: 32px;
+  height: 32px;
+  color: inherit;
+}
+
+.threat-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+}
+
+.threat-text.breach-text {
+  color: var(--danger-red);
+}
+
+.threat-subtext {
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+/* ===== THREAT METRICS ===== */
+.threat-metrics {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--light-border);
+}
+
+.metric {
+  flex: 1;
+  text-align: center;
+}
+
+.metric-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.metric-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.metric-value.breach {
+  color: var(--danger-red);
+}
+
+/* ===== SECURITY SCORE ===== */
+.security-meter {
+  width: 100%;
+  height: 10px;
+  background: var(--primary-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid var(--light-border);
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-blue) 0%, var(--success-green) 100%);
+  transition: width 0.3s ease;
+}
+
+.security-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.security-label {
+  font-size: 12px;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.security-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--success-green);
+}
+
+.encryption-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--success-light);
+  border: 1px solid var(--success-green);
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.encryption-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success-green);
+}
+
+.encryption-text {
+  font-size: 13px;
+  color: var(--success-green);
+  font-weight: 600;
+}
+
+/* ===== ACTIVITY LIST ===== */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--primary-blue);
+  transition: all 0.2s ease;
+}
+
+.activity-item:hover {
+  background: linear-gradient(90deg, var(--primary-bg), var(--blue-light));
+}
+
+.activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--blue-light);
+  color: var(--primary-blue);
+}
+
+.activity-icon.success {
+  background: var(--success-light);
+  color: var(--success-green);
+  border-left-color: var(--success-green);
+}
+
+.activity-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.activity-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 3px;
+}
+
+.activity-time {
+  font-size: 11px;
+  color: var(--muted-text);
+}
+
+/* ===== EMERGENCY SECTION ===== */
+.cipherkill-emergency-card {
+  grid-column: 1 / -1;
+  border: 2px solid var(--danger-red);
+  background: var(--danger-light);
+}
+
+.cipherkill-emergency-btn {
+  position: relative;
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--danger-red);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.cipherkill-emergency-btn:hover {
+  background: #b91c1c;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.cipherkill-emergency-btn:active {
+  transform: translateY(0);
+}
+
+.emergency-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emergency-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.emergency-text {
+  position: relative;
+  z-index: 2;
+}
+
+.emergency-note {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--secondary-text);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ===== TEST BUTTON ===== */
+.test-card {
+  grid-column: 1 / -1;
+}
+
+.test-breach-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--danger-light);
+  border: 1px solid var(--danger-red);
+  border-radius: 6px;
+  color: var(--danger-red);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.test-breach-btn:hover {
+  background: var(--danger-red);
+  color: white;
+}
+
+.test-note {
+  font-size: 11px;
+  color: var(--muted-text);
+  text-align: center;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ===== BLOCKCHAIN LEDGER ===== */
+.blockchain-ledger-card {
+  border: 1px solid var(--light-border);
+}
+
+.ledger-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  border: 1px solid var(--light-border);
+}
+
+.ledger-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.ledger-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--success-light);
+  color: var(--success-green);
+  font-size: 10px;
+}
+
+.ledger-icon.danger {
+  background: var(--danger-light);
+  color: var(--danger-red);
+}
+
+.ledger-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ledger-text {
+  font-size: 12px;
+  color: var(--secondary-text);
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.blockchain-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--blue-light);
+  border-radius: 6px;
+  border: 1px solid var(--primary-blue);
+}
+
+.blockchain-status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-value.active {
+  color: var(--success-green);
+  font-weight: 600;
+}
+
+/* ===== AI INSIGHTS ===== */
+.ai-insights-card {
+  border: 1px solid var(--light-border);
+}
+
+.ai-risk-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border: 1px solid var(--light-border);
+}
+
+.risk-label {
+  font-size: 13px;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.risk-value {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  background: var(--success-light);
+  color: var(--success-green);
+  transition: all 0.2s ease;
+}
+
+.risk-value.high {
+  color: white;
+  background: var(--danger-red);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--primary-blue);
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.suggestion-item.warning {
+  border-left-color: var(--warning-orange);
+}
+
+.suggestion-item.danger {
+  border-left-color: var(--danger-red);
+}
+
+.suggestion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--primary-blue);
+}
+
+.suggestion-item.warning .suggestion-icon {
+  color: var(--warning-orange);
+}
+
+.suggestion-item.danger .suggestion-icon {
+  color: var(--danger-red);
+}
+
+.suggestion-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.suggestion-text {
+  color: var(--secondary-text);
+}
+
+/* ===== THREAT PREDICTION GRAPH ===== */
+.threat-prediction-graph {
+  margin-top: 16px;
+}
+
+.graph-title {
+  font-size: 12px;
+  color: var(--primary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.graph-container {
+  width: 100%;
+  height: 120px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  border: 1px solid var(--light-border);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.threat-graph {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== WORLD MAP ===== */
+.world-map-card {
+  grid-column: 1 / -1;
+}
+
+.map-container {
+  width: 100%;
+  height: 250px;
+  background: var(--primary-bg);
+  border-radius: 6px;
+  border: 1px solid var(--light-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.world-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Map node visuals and subtle animated trajectories */
+.world-map .map-node {
+  fill: var(--primary-blue);
+  opacity: 0.95;
+}
+
+.world-map .map-node-pulse {
+  fill: none;
+  stroke: var(--primary-blue);
+  stroke-width: 2;
+  opacity: 0.18;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: mapPulse 2.4s infinite ease-out;
+}
+
+@keyframes mapPulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  70% { transform: scale(2.4); opacity: 0.08; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.world-map .map-trajectory {
+  fill: none;
+  stroke: rgba(37,99,235,0.14);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  opacity: 0.9;
+  animation: dashMove 6s linear infinite;
+}
+
+@keyframes dashMove {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  .dashboard-header {
+    padding: 12px 24px;
+    gap: 16px;
+  }
+
+  .dashboard-logo {
+    font-size: 22px;
+  }
+
+  .dashboard-sidebar {
+    width: 220px;
+    padding: 16px 0;
+  }
+
+  .dashboard-main {
+    padding: 20px 24px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .header-left {
+    width: 100%;
+  }
+
+  .dashboard-logo {
+    font-size: 20px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .admin-info {
+    font-size: 12px;
+    display: none;
+  }
+
+  .dashboard-content {
+    flex-direction: column;
+  }
+
+  .dashboard-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--light-border);
+    padding: 12px 0;
+    overflow-x: auto;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    padding: 0 12px;
+    gap: 4px;
+  }
+
+  .nav-item {
+    padding: 10px 12px;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    border-left: none;
+    border-bottom: 3px solid var(--primary-blue);
+  }
+
+  .nav-text {
+    font-size: 11px;
+    display: none;
+  }
+
+  .dashboard-main {
+    padding: 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboard-card {
+    padding: 16px;
+  }
+
+  .map-container {
+    height: 200px;
+  }
+
+  .threat-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-header {
+    padding: 10px 12px;
+  }
+
+  .dashboard-logo {
+    font-size: 18px;
+  }
+
+  .header-right {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .logout-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .dashboard-main {
+    padding: 12px;
+  }
+
+  .dashboard-card {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .info-label {
+    font-size: 10px;
+  }
+
+  .info-value {
+    font-size: 13px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+  }
+
+  .threat-text {
+    font-size: 16px;
+  }
+
+  .map-container {
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .dashboard-logo {
+    font-size: 16px;
+  }
+
+  .admin-info {
+    display: none;
+  }
+
+  .sidebar-nav {
+    padding: 0 8px;
+  }
+
+  .nav-item {
+    padding: 8px 10px;
+  }
+
+  .nav-text {
+    display: none;
+  }
+
+  .dashboard-main {
+    padding: 10px;
+  }
+
+  .dashboard-grid {
+    gap: 12px;
+  }
+
+  .dashboard-card {
+    padding: 10px;
+  }
+
+  .card-header {
+    margin-bottom: 12px;
+  }
+
+  .threat-metrics {
+    flex-direction: column;
+  }
+
+  .cipherkill-emergency-btn {
+    padding: 14px 16px;
+    font-size: 14px;
+    flex-direction: column;
+  }
+}

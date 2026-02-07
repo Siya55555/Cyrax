@@ -1,0 +1,260 @@
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg, #f6f8fb 0%, #f4f6f9 100%);
+  padding: 20px;
+}
+
+.cyber-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  z-index: 0;
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+
+.tech-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  animation: slideUp 0.6s ease-out;
+}
+
+.login-card {
+  padding: 48px 40px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.login-card:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-xl);
+}
+
+.login-header {
+  margin-bottom: 40px;
+}
+
+.cipherkill-logo {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  color: var(--primary-text);
+}
+
+.logo-text {
+  color: var(--primary-blue);
+  font-weight: 800;
+}
+
+.logo-kill {
+  color: var(--primary-blue);
+  font-weight: 800;
+}
+
+.tagline {
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.input-group {
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.cyber-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--primary-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 6px;
+  color: var(--primary-text);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.cyber-input::placeholder {
+  color: var(--muted-text);
+}
+
+.secure-login-btn {
+  position: relative;
+  width: 100%;
+  padding: 12px 24px;
+  background: var(--primary-blue);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.secure-login-btn:hover {
+  background: var(--blue-hover);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.secure-login-btn:active {
+  transform: translateY(0);
+}
+
+.btn-glow {
+  display: none;
+}
+
+/* Mobile Responsive Login Screen */
+@media (max-width: 768px) {
+  .login-container {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 40px 30px;
+  }
+
+  .cipherkill-logo {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+
+  .tagline {
+    font-size: 12px;
+  }
+
+  .login-form {
+    gap: 20px;
+  }
+
+  .input-group label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .cyber-input {
+    padding: 12px 14px;
+    font-size: 16px; /* Prevents iOS zoom */
+  }
+
+  .secure-login-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .grid-overlay {
+    background-size: 40px 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+  }
+
+  .login-card {
+    padding: 30px 20px;
+    border-radius: 12px;
+  }
+
+  .cipherkill-logo {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  .login-form {
+    gap: 18px;
+  }
+
+  .input-group label {
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  .cyber-input {
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 6px;
+  }
+
+  .secure-login-btn {
+    padding: 11px 18px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    margin-top: 6px;
+  }
+
+  .grid-overlay {
+    background-size: 30px 30px;
+  }
+
+  .login-card:hover {
+    border-color: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+}

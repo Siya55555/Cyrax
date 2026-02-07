@@ -1,0 +1,266 @@
+/* Keyboard Navigation & Accessibility Styles */
+
+/* Skip to main content link */
+.skip-to-main-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-blue);
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.skip-to-main-link:focus {
+  top: 0;
+}
+
+/* Focus visible styles for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Specific focus styles for interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Focus-within for containers */
+.dashboard-card:focus-within,
+.login-card:focus-within {
+  border-color: var(--primary-blue);
+}
+
+/* Prevent outline on mouse clicks (keep focus visible for keyboard) */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Enhance focus for buttons */
+.dashboard-card button:focus-visible,
+button.nav-item:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+}
+
+/* Navigation items keyboard focus */
+.nav-item:focus-visible {
+  background: var(--blue-light);
+  outline: 2px dashed var(--primary-blue);
+  outline-offset: -2px;
+}
+
+/* Input focus styles */
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--primary-blue) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  :root {
+    --primary-blue: #0052cc;
+    --success-green: #005a00;
+    --danger-red: #b60000;
+  }
+
+  button,
+  input,
+  a {
+    border-width: 2px;
+  }
+
+  *:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Dark mode (already dark theme, but ensure proper contrast) */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: light;
+  }
+}
+
+
+/* Focus indicator for all interactive elements */
+.dashboard-header button:focus-visible,
+.sidebar-nav .nav-item:focus-visible,
+.cipherkill-emergency-btn:focus-visible,
+.test-breach-btn:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Keyboard help text styling */
+.keyboard-help {
+  background: var(--card-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 400px;
+  color: var(--primary-text);
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+}
+
+.keyboard-help h3 {
+  color: var(--primary-blue);
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.keyboard-help-section {
+  margin-bottom: 12px;
+}
+
+.keyboard-help-section:last-child {
+  margin-bottom: 0;
+}
+
+.keyboard-help-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+    align-items: flex-start;
+  align-items: flex-start;
+}
+
+.keyboard-shortcut {
+  background: var(--blue-light);
+  border: 1px solid var(--primary-blue);
+  border-radius: 4px;
+  padding: 3px 8px;
+  color: var(--primary-blue);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 70px;
+  font-size: 10px;
+}
+
+.keyboard-description {
+  flex: 1;
+  color: var(--secondary-text);
+  font-size: 10px;
+}
+
+/* Tab visual indicator */
+.tab-focus-indicator {
+  display: none;
+  position: fixed;
+  pointer-events: none;
+  border: 2px solid var(--primary-blue);
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+  z-index: 9999;
+}
+
+/* Mobile keyboard navigation */
+@media (max-width: 768px) {
+  /* Larger touch targets for keyboard navigation */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  *:focus-visible {
+    outline-width: 2px;
+    outline-offset: 1px;
+  }
+
+  .nav-item:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Adjust skip link for mobile */
+  .skip-to-main-link {
+    top: -48px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .skip-to-main-link:focus {
+    top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Even larger touch targets on small screens */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  *:focus-visible {
+    outline-offset: 1px;
+  }
+
+  .keyboard-help {
+    padding: 16px;
+    font-size: 10px;
+    max-width: 100%;
+  }
+
+  .keyboard-help h3 {
+    font-size: 12px;
+  }
+
+  .keyboard-shortcut {
+    padding: 2px 6px;
+    font-size: 9px;
+    min-width: 60px;
+
+    .keyboard-description {
+      font-size: 9px;
+    }
+  }
+}
+
+/* Print styles */
+@media print {
+  .skip-to-main-link,
+  .tab-focus-indicator {
+    display: none;
+  }
+}

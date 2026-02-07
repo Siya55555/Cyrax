@@ -1,0 +1,442 @@
+/* Breach Detected Screen - Professional Enterprise Alert */
+
+.breach-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--primary-bg);
+}
+
+.breach-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-bg);
+  z-index: 0;
+}
+
+.alert-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: none;
+  animation: none;
+}
+
+.pulse-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  background: none;
+  animation: none;
+}
+
+.breach-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+  padding: 20px;
+  animation: slideUp 0.4s ease-out;
+}
+
+.breach-card {
+  padding: 40px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  animation: none;
+}
+
+.breach-header {
+  margin-bottom: 32px;
+}
+
+.breach-icon-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breach-icon {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 2px solid var(--danger-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--danger-red);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.breach-icon svg {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.5;
+}
+
+.breach-icon-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 2px solid rgba(220, 38, 38, 0.3);
+  opacity: 1;
+  animation: none;
+}
+
+.breach-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--danger-red);
+  margin-bottom: 8px;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.breach-subtitle {
+  font-size: 15px;
+  color: var(--secondary-text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.breach-details {
+  background: var(--primary-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.breach-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.breach-detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.detail-value.danger {
+  color: var(--danger-red);
+  text-shadow: none;
+}
+
+.breach-warning {
+  background: #fef2f2;
+  border: 1px solid #fed7d7;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.warning-text {
+  font-size: 13px;
+  color: var(--primary-text);
+  line-height: 1.6;
+}
+
+.activate-cipherkill-btn {
+  position: relative;
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--danger-red);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.activate-cipherkill-btn:hover {
+  background: #b91c1c;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.activate-cipherkill-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.activate-cipherkill-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: none;
+  animation: none;
+}
+
+.btn-glow-red {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: none;
+  transition: none;
+}
+
+.activate-cipherkill-btn:hover .btn-glow-red {
+  left: 100%;
+}
+
+/* Alert Context Section */
+.breach-context {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--light-border);
+}
+
+.context-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.context-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.context-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  background: var(--primary-bg);
+  border-radius: 8px;
+}
+
+.context-icon {
+  color: var(--danger-red);
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+}
+
+.context-text {
+  font-size: 13px;
+  color: var(--secondary-text);
+  line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .breach-container {
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  .breach-card {
+    padding: 32px 24px;
+    border-radius: 12px;
+  }
+
+  .breach-title {
+    font-size: 28px;
+  }
+
+  .breach-subtitle {
+    font-size: 14px;
+  }
+
+  .breach-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .breach-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .breach-icon-ring {
+    width: 120px;
+    height: 120px;
+  }
+
+  .breach-details {
+    padding: 16px;
+  }
+
+  .breach-detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .activate-cipherkill-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .breach-warning {
+    padding: 16px;
+  }
+
+  .warning-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .breach-container {
+    padding: 12px;
+  }
+
+  .breach-card {
+    padding: 24px 16px;
+    border-radius: 10px;
+  }
+
+  .breach-header {
+    margin-bottom: 24px;
+  }
+
+  .breach-title {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .breach-subtitle {
+    font-size: 13px;
+  }
+
+  .breach-icon-container {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
+  }
+
+  .breach-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .breach-icon svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .breach-icon-ring {
+    width: 110px;
+    height: 110px;
+  }
+
+  .breach-details {
+    padding: 12px;
+    margin-bottom: 24px;
+  }
+
+  .breach-detail-item {
+    padding: 10px 0;
+  }
+
+  .detail-label {
+    font-size: 11px;
+  }
+
+  .detail-value {
+    font-size: 13px;
+  }
+
+  .breach-warning {
+    padding: 12px;
+    margin-bottom: 24px;
+  }
+
+  .warning-text {
+    font-size: 12px;
+  }
+
+  .activate-cipherkill-btn {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .breach-context {
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+
+  .context-title {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .context-item {
+    padding: 10px;
+  }
+
+  .context-text {
+    font-size: 12px;
+  }
+}

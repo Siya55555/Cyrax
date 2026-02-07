@@ -1,0 +1,267 @@
+.token-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f6f8fb 0%, #f4f6f9 100%);
+  padding: 20px;
+  position: relative;
+}
+
+.token-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 450px;
+  animation: slideUp 0.6s ease-out;
+}
+
+.generating-card,
+.token-card {
+  padding: 48px 40px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.loading-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 32px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  filter: none;
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.1s linear;
+  stroke: var(--primary-blue);
+}
+
+.loading-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.loading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  animation: rotate 1.5s linear infinite;
+}
+
+.loading-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--primary-blue);
+}
+
+.loading-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loading-percentage {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.token-header {
+  margin-bottom: 28px;
+}
+
+.token-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--success-green);
+  margin-bottom: 8px;
+}
+
+.token-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--primary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--light-border);
+}
+
+.token-status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.token-status-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.token-label {
+  font-size: 12px;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.token-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.status-active {
+  color: var(--success-green);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-active::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--success-green);
+  border-radius: 50%;
+  box-shadow: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.enter-dashboard-btn {
+  position: relative;
+  width: 100%;
+  padding: 12px 24px;
+  background: var(--success-green);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.enter-dashboard-btn:hover {
+  background: #15803d;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.enter-dashboard-btn:active {
+  transform: translateY(0);
+}
+
+.btn-glow {
+  display: none;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .token-container {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .generating-card,
+  .token-card {
+    padding: 40px 30px;
+  }
+
+  .loading-circle {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
+  }
+
+  .token-title {
+    font-size: 22px;
+  }
+
+  .token-details {
+    padding: 16px;
+  }
+
+  .token-label {
+    font-size: 11px;
+  }
+
+  .token-value {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .generating-card,
+  .token-card {
+    padding: 30px 20px;
+  }
+
+  .loading-circle {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 18px;
+  }
+
+  .loading-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .loading-text {
+    font-size: 12px;
+  }
+
+  .loading-percentage {
+    font-size: 18px;
+  }
+
+  .token-title {
+    font-size: 20px;
+  }
+
+  .token-details {
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .token-status-item {
+    padding: 10px 0;
+  }
+
+  .token-label {
+    font-size: 10px;
+  }
+
+  .token-value {
+    font-size: 12px;
+  }
+
+  .enter-dashboard-btn {
+    padding: 11px 20px;
+    font-size: 12px;
+  }
+}
