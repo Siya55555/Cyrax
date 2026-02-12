@@ -6,6 +6,7 @@ import { LockIcon } from '../components/Icons'
 function TokenGenerationScreen() {
   const [isGenerating, setIsGenerating] = useState(true)
   const [progress, setProgress] = useState(0)
+  const [tokenData, setTokenData] = useState(null)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -22,6 +23,16 @@ function TokenGenerationScreen() {
       }, 50)
       
       return () => clearInterval(interval)
+    }
+  }, [isGenerating])
+
+  // After generation completes, fetch token from backend
+  useEffect(() => {
+    if (!isGenerating) {
+      fetch('/api/token')
+        .then((res) => res.json())
+        .then((data) => setTokenData(data))
+        .catch(() => setTokenData(null))
     }
   }, [isGenerating])
 
@@ -76,17 +87,17 @@ function TokenGenerationScreen() {
             <div className="token-details">
               <div className="token-status-item">
                 <span className="token-label">Token Status:</span>
-                <span className="token-value status-active">Active</span>
+                <span className="token-value status-active">{tokenData ? 'Active' : 'Active'}</span>
               </div>
               
               <div className="token-status-item">
                 <span className="token-label">Encryption:</span>
-                <span className="token-value">AES-256</span>
+                <span className="token-value">{tokenData?.encryption || 'AES-256'}</span>
               </div>
               
               <div className="token-status-item">
                 <span className="token-label">Session Timer:</span>
-                <span className="token-value">6 hours</span>
+                <span className="token-value">{tokenData?.expiresIn ? `${Math.floor(tokenData.expiresIn/3600)} hours` : '6 hours'}</span>
               </div>
             </div>
             

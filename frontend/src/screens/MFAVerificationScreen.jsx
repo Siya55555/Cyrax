@@ -7,17 +7,47 @@ function MFAVerificationScreen() {
   const [selectedMethod, setSelectedMethod] = useState('otp')
   const [otp, setOtp] = useState('')
   const [isVerifying, setIsVerifying] = useState(false)
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
   const handleVerify = async (e) => {
     e.preventDefault()
-    setIsVerifying(true)
-    
-    // Simulate verification process
-    setTimeout(() => {
-      setIsVerifying(false)
-      navigate('/token-generation')
-    }, 2000)
+     setError('')
+
+     // If method isn't OTP, simulate verification like the original prototype
+     if (selectedMethod !== 'otp') {
+       setIsVerifying(true)
+       setTimeout(() => {
+         setIsVerifying(false)
+         navigate('/token-generation')
+       }, 1200)
+       return
+     }
+
+     // OTP flow: validate then call backend
+     if (!otp || otp.trim().length === 0) {
+       setError('Missing otp')
+       return
+     }
+
+     setIsVerifying(true)
+     try {
+       const res = await fetch('/api/mfa/verify', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ otp })
+       })
+       const data = await res.json()
+       if (res.ok && data.next) {
+         navigate(data.next)
+       } else {
+         setError(data.message || 'Verification failed')
+       }
+     } catch (err) {
+       setError('Network error')
+     } finally {
+       setIsVerifying(false)
+     }
   }
 
   return (
@@ -102,6 +132,7 @@ function MFAVerificationScreen() {
               <span>Verify & Continue</span>
             )}
           </button>
+          {error && <div className="form-error">{error}</div>}
         </div>
       </div>
     </div>

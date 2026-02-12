@@ -5,13 +5,26 @@ import '../styles/LoginScreen.css'
 function LoginScreen() {
   const [adminId, setAdminId] = useState('')
   const [password, setPassword] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
   const handleLogin = (e) => {
     e.preventDefault()
-    if (adminId && password) {
-      navigate('/mfa')
-    }
+    setError('')
+    setIsLoading(true)
+    fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adminId, password })
+    })
+      .then(async (res) => {
+        const data = await res.json()
+        if (res.ok && data.next) navigate(data.next)
+        else setError(data.message || 'Login failed')
+      })
+      .catch(() => setError('Network error'))
+      .finally(() => setIsLoading(false))
   }
 
   return (
@@ -59,9 +72,10 @@ function LoginScreen() {
             </div>
             
             <button type="submit" className="secure-login-btn">
-              <span>Secure Login</span>
+                <span>{isLoading ? 'Logging in...' : 'Secure Login'}</span>
               <div className="btn-glow"></div>
             </button>
+              {error && <div className="form-error">{error}</div>}
           </form>
         </div>
       </div>
